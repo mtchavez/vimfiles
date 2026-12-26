@@ -1,0 +1,10 @@
+return {
+  "sphamba/smear-cursor.nvim",
+  event = "VeryLazy",
+  opts = {
+    smear_between_buffers = true,
+    smear_between_neighbor_lines = true,
+    scroll_buffer_size = 20,
+    hide_target_hack = true,
+  },
+}

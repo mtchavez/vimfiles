@@ -1,0 +1,8 @@
+brew "neovim"
+brew "git"
+brew "ripgrep"
+brew "fd"
+brew "fzf"
+brew "lazygit"
+brew "node"
+cask "font-jetbrains-mono-nerd-font"

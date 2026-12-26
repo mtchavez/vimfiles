@@ -1,25 +1,24 @@
-# About
+# vimfiles
 
-Install my vim files and environment. Mostly taken from https://github.com/geetarista/vimfiles
+My Neovim config, built on [LazyVim](https://www.lazyvim.org). The legacy Vim setup lives at tag [v1.0.0](https://github.com/mtchavez/vimfiles/releases/tag/v1.0.0).
 
 ## Requirements
 
-* MacVim with Lua JIT enabled
-* [You Complete Me](https://github.com/Valloric/YouCompleteMe) setup
-* [Patched fonts for powerline](https://github.com/Lokaltog/powerline-fonts)
+* macOS with [Homebrew](https://brew.sh) (installs neovim, git, ripgrep, fd, fzf, lazygit, node, a Nerd Font)
+* A C compiler (Xcode CLT) for treesitter parsers
+* Optional: `ANTHROPIC_API_KEY` in the environment for codecompanion
 
 ## Installation
 
-WARNING: Existing files are deleted during installation. Use at your own risk.
+    git clone https://github.com/mtchavez/vimfiles.git && cd vimfiles
+    ./install.sh -u
 
-To use, just run the following commands:
+* Runs `brew bundle`.
+* Symlinks `~/.config/nvim` to `nvim/` in this repo. An existing config is moved to `~/.config/nvim.bak.<timestamp>`, never deleted.
+* `-u` syncs plugins headlessly. Without it, LazyVim installs plugins on first launch.
 
-    git clone git://github.com/mtchavez/vimfiles.git && cd vimfiles
+Safe to re-run.
 
-    ./install.sh
+## Updating plugins
 
-This will create a symbolic link to each of these files in your home directory.
-
-## Bundles
-
-To update plugins, just run :BundleInstall within vim.
+Run `:Lazy update` in nvim, then commit `nvim/lazy-lock.json`. Extras are tracked in `nvim/lazyvim.json`.

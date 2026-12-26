@@ -1,32 +1,38 @@
 #!/bin/sh
+# Install Neovim + LazyVim config. Usage: ./install.sh [-u]   (-u: sync plugins)
+set -e
 
-echo "----> Rsync vimfiles over"
-echo
-rsync --exclude ".git" --exclude ".gitignore" --exclude ".vim/bundle" --exclude "install.sh" --exclude "ycm-update.sh" --exclude "*.un~" \
-    --exclude "README.md" --exclude ".DS_Store" -av --no-perms . ~
+REPO="$(cd "$(dirname "$0")" && pwd)"
+TARGET="${XDG_CONFIG_HOME:-$HOME/.config}/nvim"
 
-# Ensure bundle dir
-mkdir -p $HOME/.vim/bundle
-# Ensure vimtags dir
-mkdir -p $HOME/.vimtags
-
-while getopts "u" option
-do
+while getopts "u" option; do
     case "$option" in
-    u)
-        UPDATE=1
-        ;;
+    u) UPDATE=1 ;;
+    *) exit 1 ;;
     esac
 done
 
-if [ -n "$UPDATE" ]; then
-    mvim -c PlugInstall -c PlugClean! -c q -c q +qall
-    mvim -c GoInstallBinaries -c q +qall
+echo "----> Brew bundle"
+brew bundle --file="$REPO/Brewfile"
+
+echo "----> Link $TARGET -> $REPO/nvim"
+mkdir -p "$(dirname "$TARGET")"
+if [ "$(readlink "$TARGET")" = "$REPO/nvim" ]; then
+    echo "Already linked."
 else
-    echo
-    echo "----> Skipping plugin update; pass -u if you want to update plugins"
+    if [ -e "$TARGET" ] || [ -L "$TARGET" ]; then
+        BACKUP="$TARGET.bak.$(date +%Y%m%d%H%M%S)"
+        mv "$TARGET" "$BACKUP"
+        echo "Backed up existing config to $BACKUP"
+    fi
+    ln -s "$REPO/nvim" "$TARGET"
 fi
 
-echo
+if [ -n "$UPDATE" ]; then
+    echo "----> Sync plugins"
+    nvim --headless "+Lazy! sync" +qa
+else
+    echo "----> Skipping plugin sync; pass -u to sync plugins"
+fi
+
 echo "----> Installed successfully."
-echo

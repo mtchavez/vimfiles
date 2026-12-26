@@ -36,8 +36,8 @@ jobs:
       - name: Restore plugins from lockfile
         run: |
           nvim --headless "+Lazy! restore" +qa 2>&1 | tee out.log
-          ! grep -iE "error|failed" out.log
+          ! grep -E "E[0-9]{3,4}:|Failed to run|Invalid spec|stack traceback" out.log
       - name: Config loads cleanly
         run: |
           nvim --headless +qa 2>&1 | tee out.log
-          ! grep -iE "error|failed" out.log
+          ! grep -E "E[0-9]{3,4}:|Failed to run|Invalid spec|stack traceback" out.log

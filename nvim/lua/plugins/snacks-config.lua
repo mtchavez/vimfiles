@@ -14,7 +14,7 @@ return {
           width = 0.8,
         },
       },
-      
+
       -- Other Snacks features you might want
       notifier = {
         enabled = true,
@@ -32,7 +32,7 @@ return {
         enabled = true,
       },
     },
-    
+
     keys = {
       -- Terminal keybinding (replaces toggleterm F4)
       {
@@ -49,7 +49,7 @@ return {
         end,
         desc = "Terminal (Snacks)",
       },
-      
+
       -- Additional terminal keybindings
       {
         "<leader>fT",

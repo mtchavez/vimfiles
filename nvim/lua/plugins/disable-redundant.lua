@@ -8,5 +8,4 @@ return {
 
   -- toggleterm.nvim: Replaced by Snacks terminal
   { "akinsho/toggleterm.nvim", enabled = false },
-
 }

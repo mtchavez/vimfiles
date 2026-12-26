@@ -4,7 +4,7 @@ return {
     servers = {
       -- Ensure mason installs the server
       clangd = {
-          mason = false,
+        mason = false,
         keys = {
           { "<leader>ch", "<cmd>ClangdSwitchSourceHeader<cr>", desc = "Switch Source/Header (C/C++)" },
         },

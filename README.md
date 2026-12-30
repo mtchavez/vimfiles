@@ -4,7 +4,8 @@ My Neovim config, built on [LazyVim](https://www.lazyvim.org). The legacy Vim se
 
 ## Requirements
 
-* macOS with [Homebrew](https://brew.sh) (installs neovim, git, ripgrep, fd, fzf, lazygit, node)
+* macOS with [Homebrew](https://brew.sh) (installs neovim, git, ripgrep, fd, fzf, lazygit)
+* `node` on PATH for Mason npm-based LSPs (provided by mise, not the Brewfile)
 * A Nerd Font set in your terminal (for icons). Not installed by the Brewfile.
 * A C compiler (Xcode CLT) for treesitter parsers
 * Optional: `ANTHROPIC_API_KEY` in the environment for codecompanion

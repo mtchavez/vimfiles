@@ -12,8 +12,18 @@ while getopts "u" option; do
     esac
 done
 
-echo "----> Brew bundle"
-brew bundle --file="$REPO/Brewfile"
+if command -v brew >/dev/null 2>&1; then
+    echo "----> Brew bundle"
+    brew bundle --file="$REPO/Brewfile"
+elif command -v pacman >/dev/null 2>&1; then
+    echo "----> Pacman install"
+    SUDO=sudo
+    [ "$(id -u)" -eq 0 ] && SUDO=
+    $SUDO pacman -S --needed --noconfirm neovim git ripgrep fd fzf lazygit
+else
+    echo "error: need brew or pacman (apt is not supported)" >&2
+    exit 1
+fi
 
 command -v node >/dev/null 2>&1 ||
     echo "warning: node not found; Mason npm-based LSPs won't install (provide node via mise)"

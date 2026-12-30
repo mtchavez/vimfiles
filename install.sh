@@ -15,6 +15,9 @@ done
 echo "----> Brew bundle"
 brew bundle --file="$REPO/Brewfile"
 
+command -v node >/dev/null 2>&1 ||
+    echo "warning: node not found; Mason npm-based LSPs won't install (provide node via mise)"
+
 echo "----> Link $TARGET -> $REPO/nvim"
 mkdir -p "$(dirname "$TARGET")"
 if [ "$(readlink "$TARGET")" = "$REPO/nvim" ]; then

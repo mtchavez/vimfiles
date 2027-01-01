@@ -1,18 +1,27 @@
 #!/bin/sh
-# Install Neovim + LazyVim config. Usage: ./install.sh [-u]   (-u: sync plugins)
+# Install Neovim + LazyVim config. Usage: ./install.sh [-u] [-n]
+#   -u  sync plugins
+#   -n  skip installing packages; neovim and its tools are already on PATH (e.g. from mise)
 set -e
 
 REPO="$(cd "$(dirname "$0")" && pwd)"
 TARGET="${XDG_CONFIG_HOME:-$HOME/.config}/nvim"
 
-while getopts "u" option; do
+while getopts "un" option; do
     case "$option" in
     u) UPDATE=1 ;;
+    n) NO_PACKAGES=1 ;;
     *) exit 1 ;;
     esac
 done
 
-if command -v brew >/dev/null 2>&1; then
+if [ -n "$NO_PACKAGES" ]; then
+    command -v nvim >/dev/null 2>&1 || {
+        echo "error: -n needs nvim on PATH" >&2
+        exit 1
+    }
+    echo "----> Using nvim from PATH, skipping packages"
+elif command -v brew >/dev/null 2>&1; then
     echo "----> Brew bundle"
     brew bundle --file="$REPO/Brewfile"
 elif command -v pacman >/dev/null 2>&1; then
@@ -21,7 +30,7 @@ elif command -v pacman >/dev/null 2>&1; then
     [ "$(id -u)" -eq 0 ] && SUDO=
     $SUDO pacman -S --needed --noconfirm neovim git ripgrep fd fzf lazygit
 else
-    echo "error: need brew or pacman (apt is not supported)" >&2
+    echo "error: need brew or pacman, or put nvim on PATH and pass -n" >&2
     exit 1
 fi
 
